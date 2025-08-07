@@ -1,0 +1,75 @@
+# SISTEMA DE CONFIRMACIÓN DE ASISTENCIA - ASP CLÁSICO
+
+## 🚀 INSTALACIÓN Y CONFIGURACIÓN
+
+### Requisitos:
+- Servidor web con soporte para ASP Clásico (IIS)
+- Permisos de escritura en la carpeta del sitio
+
+### Archivos incluidos:
+- default.asp (página principal)
+- confirmacion.asp (formulario de confirmación)
+- exito.asp (página de éxito)
+- generador.asp (generador de invitados)
+- admin.asp (panel de administración)
+- descargar.asp (descarga de CSV)
+- styles.css (estilos)
+- instrucciones.txt (este archivo)
+
+### Archivos que se crean automáticamente:
+- contador.txt (contador de folios)
+- invitados.txt (base de datos de invitados)
+- confirmaciones.txt (confirmaciones recibidas)
+
+## 📋 CÓMO USAR EL SISTEMA
+
+### 1. GENERAR INVITADOS:
+- Ve a "Panel Admin" → "Generar Invitados de Ejemplo" (crea 10 invitados de prueba)
+- O usa "Generador de Invitados" para crear invitados individuales
+- Los folios se generan automáticamente: INV001, INV002, etc.
+- Los tokens son aleatorios de 12 caracteres
+
+### 2. CÓDIGOS DE INVITACIÓN:
+- Formato: FOLIO-TOKEN
+- Ejemplo: INV001-a1b2c3d4e5f6
+- Cada código es único e irrepetible
+
+### 3. PROCESO DE CONFIRMACIÓN:
+- El invitado ingresa su código único
+- Confirma si asistirá o no
+- Si asiste, puede agregar acompañantes
+- Puede incluir restricciones alimentarias y comentarios
+- Todo se guarda en confirmaciones.txt
+
+### 4. ADMINISTRACIÓN:
+- Panel Admin muestra estadísticas en tiempo real
+- Lista todas las confirmaciones recibidas
+- Permite descargar CSV con todos los datos
+- Generador para crear nuevos invitados
+
+## 🔧 CARACTERÍSTICAS TÉCNICAS
+
+### Generación Automática de Folios:
+- Contador automático en contador.txt
+- Formato: INV + número de 3 dígitos (INV001, INV002...)
+- No se repiten folios
+
+### Tokens de Seguridad:
+- 12 caracteres alfanuméricos aleatorios
+- Generados con función Randomize de VBScript
+- Únicos por invitado
+
+### Almacenamiento en TXT:
+- invitados.txt: folio,nombre,email,max_acompanantes,token
+- confirmaciones.txt: folio,nombre,email,asistencia,acompañantes,restricciones,comentarios,fecha
+- contador.txt: número del último folio generado
+
+### Validaciones de Seguridad:
+- Verificación de formato de código
+- Validación de folio y token
+- Prevención de confirmaciones duplicadas
+- Sanitización de datos de entrada
+
+## 📊 FORMATO DE ARCHIVOS
+
+### invitados.txt:

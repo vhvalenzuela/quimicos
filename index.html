@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Confirmación de Asistencia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎉 Confirmación de Asistencia</h1>
+            <p>Por favor confirma tu asistencia a nuestro evento especial</p>
+        </header>
+
+        <main class="main">
+            <!-- Pantalla de bienvenida -->
+            <div id="welcome-screen" class="screen active">
+                <div class="welcome-card">
+                    <h2>¡Bienvenido!</h2>
+                    <p>Para confirmar tu asistencia, necesitamos tu código de invitación único.</p>
+                    
+                    <div class="input-group">
+                        <label for="invitation-code">Código de Invitación:</label>
+                        <input type="text" id="invitation-code" placeholder="Ej: INV001-a1b2c3d4e5f6">
+                        <button id="verify-code" class="btn btn-primary">Verificar Código</button>
+                    </div>
+
+                    <div class="help-section">
+                        <details>
+                            <summary>¿Dónde encuentro mi código?</summary>
+                            <p>Tu código de invitación fue enviado por email o mensaje. Tiene el formato: <strong>INV###-############</strong></p>
+                        </details>
+                    </div>
+
+                    <div id="error-message" class="error-message hidden"></div>
+                </div>
+
+                <!-- Panel de administración -->
+                <div class="admin-panel">
+                    <button id="admin-toggle" class="btn btn-secondary">Panel Admin</button>
+                    <div id="admin-section" class="admin-section hidden">
+                        <h3>Panel de Administración</h3>
+                        <div class="admin-actions">
+                            <button id="load-csv" class="btn btn-outline">Cargar CSV de Invitados</button>
+                            <input type="file" id="csv-file" accept=".csv" style="display: none;">
+                            <button id="download-confirmations" class="btn btn-outline">Descargar Confirmaciones</button>
+                            <button id="view-stats" class="btn btn-outline">Ver Estadísticas</button>
+                        </div>
+                        <div id="stats-display" class="stats-display hidden"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pantalla de confirmación -->
+            <div id="confirmation-screen" class="screen">
+                <div class="confirmation-card">
+                    <div class="guest-info">
+                        <h2>Hola, <span id="guest-name"></span>! 👋</h2>
+                        <p>Nos alegra saber de ti. Por favor confirma tu asistencia:</p>
+                    </div>
+
+                    <form id="rsvp-form" class="rsvp-form">
+                        <div class="attendance-section">
+                            <h3>¿Confirmas tu asistencia?</h3>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="attendance" value="yes" required>
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">✅ Sí, asistiré</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="attendance" value="no" required>
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">❌ No podré asistir</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="companions-section" class="companions-section hidden">
+                            <h3>Acompañantes</h3>
+                            <p>Puedes traer hasta <span id="max-companions"></span> acompañante(s):</p>
+                            
+                            <div class="input-group">
+                                <label for="companions-count">Número de acompañantes:</label>
+                                <select id="companions-count">
+                                    <option value="0">Solo yo</option>
+                                </select>
+                            </div>
+
+                            <div id="companions-names" class="companions-names"></div>
+                        </div>
+
+                        <div class="dietary-section">
+                            <h3>Restricciones Alimentarias</h3>
+                            <textarea id="dietary-restrictions" placeholder="¿Tienes alguna restricción alimentaria o alergia que debamos conocer? (Opcional)"></textarea>
+                        </div>
+
+                        <div class="comments-section">
+                            <h3>Comentarios Adicionales</h3>
+                            <textarea id="additional-comments" placeholder="¿Algo más que quieras compartir con nosotros? (Opcional)"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="back-btn" class="btn btn-secondary">← Volver</button>
+                            <button type="submit" class="btn btn-primary">Confirmar Asistencia</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Pantalla de confirmación exitosa -->
+            <div id="success-screen" class="screen">
+                <div class="success-card">
+                    <div class="success-icon">🎉</div>
+                    <h2>¡Confirmación Exitosa!</h2>
+                    <div id="success-message"></div>
+                    <div class="success-details">
+                        <p><strong>Folio:</strong> <span id="confirmation-folio"></span></p>
+                        <p><strong>Fecha de confirmación:</strong> <span id="confirmation-date"></span></p>
+                    </div>
+                    <button id="new-confirmation" class="btn btn-primary">Nueva Confirmación</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Sistema de Confirmación de Asistencia v1.0</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
